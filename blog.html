@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+ <title>Blog | Amritesh Nandan</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="description"
+   content="Writings, notes, and long-form explorations by Amritesh Nandan on machine learning systems, reasoning, and applied AI." />
+ <link rel="stylesheet" href="style.css" />
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+   rel="stylesheet">
+</head>
+
+<body>
+ <div class="layout">
+
+   <!-- SIDEBAR -->
+   <aside class="sidebar">
+     <div class="sidebar-header">
+       <div class="logo-mark">AN</div>
+       <div class="logo-text">
+         <span>Amritesh Nandan</span>
+         <span>Machine Learning Engineer</span>
+       </div>
+     </div>
+
+     <div class="sidebar-photo">
+       <div class="sidebar-photo-inner">
+         <img src="assets/image.jpeg" alt="Amritesh Nandan">
+       </div>
+     </div>
+
+     <div class="sidebar-nav-title">Navigation</div>
+     <ul class="sidebar-nav">
+       <li><a href="index.html"><span class="bullet"></span>Home</a></li>
+       <li><a href="about.html"><span class="bullet"></span>About & Contact</a></li>
+       <li><a href="skills.html"><span class="bullet"></span>Skills</a></li>
+       <li><a href="experience.html"><span class="bullet"></span>Experience</a></li>
+       <li><a href="projects.html"><span class="bullet"></span>Projects</a></li>
+       <li><a href="education.html"><span class="bullet"></span>Education</a></li>
+       <li><a href="publications.html"><span class="bullet"></span>Publications</a></li>
+       <li><a class="active" href="blog.html"><span class="bullet"></span>Blog</a></li>
+     </ul>
+
+     <div class="sidebar-footer">
+       <div>📍 Delhi NCR · India</div>
+       <div>Email: <a href="mailto:amriteshwork@gmail.com">amriteshwork@gmail.com</a></div>
+     </div>
+   </aside>
+
+   <!-- MAIN CONTENT -->
+   <main class="page">
+     <header class="page-header">
+       <p class="page-kicker">Writing</p>
+       <h1 class="page-title">Blog</h1>
+     </header>
+
+     <section class="section-card fade-in">
+        <p>
+            I use this space to explore ideas that don't fit into a commit message or a LinkedIn post.
+            Some thoughts need diagrams, context, and silence — PDFs and documents give me that room.
+            These aren’t polished press releases. They’re snapshots of what I’m thinking about at the moment.
+        </p>
+
+        <p class="small" style="margin-top:10px;">
+            Each entry links to a file you can read offline. I treat these posts like working papers: they evolve,
+            they accumulate, and sometimes they contradict my earlier assumptions — which is the point.
+        </p>
+
+        <div id="blog-container" class="cards-grid" style="margin-top:22px;"></div>
+ 
+     <p class="page-footer" style="margin-top:18px;">
+         To add a new post, drop a PDF or DOCX into the <code>/blog</code> folder and refresh this page.
+     </p>
+ </section>
+   </main>
+ </div>
+ 
+ <script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const container = document.getElementById("blog-container");
+  if (!container) return;
+  container.innerHTML = "<p class='small'>Loading…</p>";
+
+  try {
+    const resp = await fetch("blog/index.json");
+    if (!resp.ok) throw new Error("Failed to load blog index");
+    const posts = await resp.json();
+
+    if (!Array.isArray(posts) || posts.length === 0) {
+      container.innerHTML = "<p class='small'>No blog posts found.</p>";
+      return;
+    }
+
+    container.innerHTML = "";
+    posts.forEach(post => {
+      const card = document.createElement("div");
+      card.className = "blog-card fade-in";
+      card.innerHTML = `
+        <div class="blog-meta">${escapeHtml(post.type || '')}</div>
+        <h3>${escapeHtml(post.title || '')}</h3>
+        <p>${escapeHtml(post.description || '')}</p>
+        <a class="blog-link" href="blog/${encodeURI(post.file || '')}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(post.type || 'post')}</a>
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = "<p class='small'>No blog posts found.</p>";
+  }
+});
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+</script>
+</body>
+</html>

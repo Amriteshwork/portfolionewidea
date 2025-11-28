@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Process to Train New Model",
+    "file": "PROCESS-TO-TRAIN-NEW-MODEL.pdf",
+    "type": "PDF",
+    "description": "A walkthrough of the steps involved in designing, training, and validating a new machine learning model, from data preparation to deployment considerations."
+  },
+  {
+    "title": "Report",
+    "file": "New_report.pdf",
+    "type": "PDF",
+    "description": "Test Report"
+  },
+  {
+    "title": "ZLPR",
+    "file": "2208.02955v1.pdf",
+    "type": "PDF",
+    "description": "ZPLR research paper"
+  },
+  {
+    "title": "JD",
+    "file": "JD_AI_ML_Engineer_2_Pibit.ai.pdf",
+    "type": "PDF",
+    "description": "Job Description"
+  }
+]
